@@ -1,2 +1,1 @@
-# FarmX
-Seed and Fertilizer Marketplace for Farmers
+FarmX is a web-based marketplace built using Django and SQLite.
