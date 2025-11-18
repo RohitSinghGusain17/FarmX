@@ -1,0 +1,78 @@
+{% extends 'myapp/base.html' %}
+
+{% block titie %}{{ item.name }}{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+    <div class="lg:col-span-3">
+        <img src="{{ item.image.url }}" class="rounded-xl w-full shadow-md">
+    </div>
+
+    <div class="lg:col-span-2 p-8 bg-white rounded-xl shadow border border-gray-200">
+        <h1 class="mb-6 text-4xl font-bold text-teal-600">{{ item.name }}</h1>
+
+        <p class="text-gray-700 text-lg mb-3">
+            <strong class="text-gray-800">Price:</strong> ₹{{ item.price }}
+        </p>
+
+        <p class="text-gray-700 text-lg mb-6">
+            <strong class="text-gray-800">Seller:</strong> {{ item.created_by.username }}
+        </p>
+
+        {% if item.description %}
+            <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                <strong class="text-gray-800">Description:</strong><br>
+                {{ item.description }}
+            </p>
+        {% endif %}
+
+        {% if request.user == item.created_by %}
+            <div class="mt-6 p-6 bg-gray-50 rounded-xl border border-gray-200">
+                <p class="text-gray-700 text-lg">This is your item.</p>
+
+                <div class="mt-4 flex gap-4">
+                    <a href="{% url 'item:edit' item.id %}"
+                       class="px-6 py-3 text-lg bg-teal-600 text-white rounded-xl hover:bg-teal-700">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'item:delete' item.id %}"
+                       class="px-6 py-3 text-lg bg-red-600 text-white rounded-xl hover:bg-red-700">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <a href="{% url 'conversation:new' item.id %}"
+               class="inline-block mt-6 px-6 py-3 text-lg bg-teal-600 text-white rounded-xl hover:bg-teal-700 shadow">
+                Contact Seller
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-12 px-6 py-12 bg-white rounded-xl shadow border border-gray-200">
+    <h2 class="mb-10 text-3xl font-bold text-center text-teal-600">Related Items</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        {% for item in related_items %}
+            <a href="{% url 'item:detail' item.id %}"
+               class="block bg-white rounded-xl shadow hover:shadow-lg transition">
+
+                <img src="{{ item.image.url }}" class="rounded-t-xl h-56 w-full object-cover">
+
+                <div class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800">{{ item.name }}</h2>
+                    <p class="text-gray-500 mt-1">₹{{ item.price }}</p>
+                </div>
+
+            </a>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

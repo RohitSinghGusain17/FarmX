@@ -1,0 +1,43 @@
+{% extends 'myapp/base.html' %}
+
+{% block titie %}Inbox{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-8 text-3xl font-bold text-teal-600">Inbox</h1>
+
+<div class="space-y-6">
+
+    {% for conversation in conversations %}
+        <a href="{% url 'conversation:detail' conversation.id %}"
+           class="block bg-white p-6 rounded-xl shadow border border-gray-200 hover:shadow-lg transition">
+
+            <div class="flex items-center gap-6">
+
+                <img src="{{ conversation.item.image.url }}"
+                     class="w-20 h-20 object-cover rounded-xl shadow">
+
+                <div>
+                    {% for member in conversation.members.all %}
+                        {% if member != request.user %}
+                            <p class="text-lg font-semibold text-gray-900">
+                                {{ member.username }}
+                            </p>
+                            <p class="text-sm text-gray-500 mb-3">
+                                {{ conversation.modified_at }}
+                            </p>
+                            <p class="text-xl text-gray-700 font-medium">
+                                {{ conversation.item.name }}
+                            </p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </a>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

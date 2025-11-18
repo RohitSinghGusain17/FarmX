@@ -1,0 +1,49 @@
+{% extends 'myapp/base.html' %}
+
+{% block titie %}Welcome{% endblock %}
+
+{% block content %}
+
+<div class="w-full rounded-2xl px-8 py-10 mb-10 bg-gradient-to-r from-teal-500 to-teal-700 text-white shadow-lg">
+    <h1 class="text-4xl md:text-5xl font-bold mb-1">Welcome to FarmX</h1>
+</div>
+
+<div class="mt-6 px-6 py-12 bg-white rounded-2xl shadow-lg border border-gray-100">
+    <h2 class="mb-12 text-4xl font-extrabold text-center text-teal-600 tracking-tight">Newest Items</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for item in items %}
+            <a href="{% url 'item:detail' item.id %}"
+               class="block bg-white rounded-2xl shadow hover:shadow-2xl transition transform hover:-translate-y-1">
+
+                <div class="overflow-hidden rounded-t-2xl">
+                    <img src="{{ item.image.url }}"
+                         class="h-64 w-full object-cover hover:scale-105 transition duration-300">
+                </div>
+
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold text-gray-800">{{ item.name }}</h2>
+                    <p class="text-gray-600 mt-2 text-lg">₹{{ item.price }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="mt-12 px-6 py-12 bg-white rounded-2xl shadow-lg border border-gray-100">
+    <h2 class="mb-12 text-4xl font-extrabold text-center text-teal-600 tracking-tight">Categories</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for category in categories %}
+            <a href="#"
+               class="block bg-gradient-to-br from-white to-teal-50 rounded-2xl shadow hover:shadow-xl transition p-8 border border-teal-100">
+
+                <h2 class="text-3xl font-bold text-gray-800">{{ category.name }}</h2>
+                <p class="text-gray-600 mt-3 text-lg">{{ category.items.count }} items</p>
+
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
